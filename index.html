@@ -125,6 +125,19 @@
   .tap-btn{min-height:52px;padding:0 22px;border-radius:18px;background:#f7f1e8;color:#4a3a2c;font-size:17px;font-weight:800;
     box-shadow:0 4px 0 #e6d8c6;transition:transform .1s ease,box-shadow .1s ease}
   .tap-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #e6d8c6}
+
+  /* tap pick screen: picture is the hero, letter + dots read as a header */
+  .pick-screen{display:flex;flex-direction:column;height:100%;gap:10px;padding-top:2px}
+  .pick-head{flex:0 0 auto}
+  .pick-head .letter-head{justify-content:flex-start;margin:0}
+  .hero{flex:1 1 auto;min-height:0;display:flex;justify-content:center}
+  .hero-card{position:relative;flex:1;min-height:0;width:100%;max-width:360px;border-radius:30px;background:#fff;
+    box-shadow:0 5px 0 #efdcc7,0 10px 22px rgba(120,90,60,.08)}
+  .hero-card .emoji{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(76px,34vw,190px);line-height:1}
+  .pick-screen .prompt{padding:0}
+  .pick-screen .pick-grid{width:100%;max-width:360px;margin:0 auto;flex:0 0 auto}
+  .pick-screen .pick{min-height:62px;font-size:min(8vw,28px)}
+  @media (max-height:640px){ .pick-screen{gap:7px} .pick-screen .pick{min-height:56px} }
   .hide{display:none!important}
 
   /* pick list */
@@ -305,25 +318,25 @@
 
   /* ---------------- the one bank ---------------- */
   var BANK = [
-    {L:'أ', words:[{w:'أسد',e:'🦁',m:''}, {w:'أرنب',e:'🐰',m:''}, {w:'أناناس',e:'🍍',m:'a'}, {w:'أذن',e:'👂',m:''}, {w:'أرز',e:'🍚',m:''}, {w:'أرض',e:'🌍',m:''}, {w:'أنف',e:'👃',m:''}]},
+    {L:'أ', words:[{w:'أسد',e:'🦁',m:''}, {w:'أرنب',e:'🐰',m:''}, {w:'أناناس',e:'🍍',m:'a'}, {w:'أذن',e:'👂',m:''}, {w:'أرز',e:'🍚',m:''}, {w:'أخطبوط',e:'🐙',m:''}, {w:'أنف',e:'👃',m:''}]},
     {L:'ب', words:[{w:'بطة',e:'🦆',m:''}, {w:'بيت',e:'🏠',m:''}, {w:'بطيخ',e:'🍉',m:'y'}, {w:'باب',e:'🚪',m:'a'}, {w:'برتقال',e:'🍊',m:'a'}, {w:'بقرة',e:'🐄',m:''}, {w:'بحر',e:'🌊',m:''}, {w:'بيضة',e:'🥚',m:''}, {w:'بطاطا',e:'🥔',m:'a'}, {w:'بومة',e:'🦉',m:'w'}]},
     {L:'ت', words:[{w:'تفاحة',e:'🍎',m:'a'}, {w:'تمساح',e:'🐊',m:'a'}, {w:'تاج',e:'👑',m:'a'}, {w:'توت',e:'🫐',m:'w'}, {w:'تلفزيون',e:'📺',m:'w'}, {w:'تمثال',e:'🗿',m:''}]},
-    {L:'ث', words:[{w:'ثعلب',e:'🦊',m:''}, {w:'ثور',e:'🐂',m:''}, {w:'ثلج',e:'❄️',m:''}, {w:'ثوم',e:'🧄',m:'w'}, {w:'ثعبان',e:'🐍',m:'a'}, {w:'ثوب',e:'👕',m:''}]},
+    {L:'ث', words:[{w:'ثعلب',e:'🦊',m:''}, {w:'ثور',e:'🐂',m:''}, {w:'ثلج',e:'❄️',m:''}, {w:'ثوم',e:'🧄',m:'w'}, {w:'ثعبان',e:'🐍',m:'a'}]},
     {L:'ج', words:[{w:'جمل',e:'🐪',m:''}, {w:'جزر',e:'🥕',m:''}, {w:'جبل',e:'⛰️',m:''}, {w:'جرس',e:'🔔',m:''}, {w:'جورب',e:'🧦',m:''}, {w:'جبن',e:'🧀',m:''}, {w:'جريدة',e:'📰',m:''}]},
-    {L:'ح', words:[{w:'حصان',e:'🐴',m:'a'}, {w:'حوت',e:'🐳',m:'w'}, {w:'حقيبة',e:'🎒',m:'y'}, {w:'حذاء',e:'👟',m:''}, {w:'حليب',e:'🥛',m:'y'}, {w:'حبل',e:'🪢',m:''}, {w:'حلزون',e:'🐌',m:''}]},
+    {L:'ح', words:[{w:'حصان',e:'🐴',m:'a'}, {w:'حوت',e:'🐳',m:'w'}, {w:'حقيبة',e:'🎒',m:'y'}, {w:'حذاء',e:'👟',m:''}, {w:'حليب',e:'🥛',m:'y'}, {w:'حلوى',e:'🍬',m:''}, {w:'حلزون',e:'🐌',m:''}]},
     {L:'خ', words:[{w:'خروف',e:'🐑',m:'w'}, {w:'خبز',e:'🍞',m:''}, {w:'خيار',e:'🥒',m:'a'}, {w:'خس',e:'🥬',m:''}, {w:'خيمة',e:'⛺',m:''}, {w:'خفاش',e:'🦇',m:''}]},
     {L:'د', words:[{w:'دجاجة',e:'🐔',m:'a'}, {w:'دب',e:'🐻',m:''}, {w:'دلفين',e:'🐬',m:'y'}, {w:'دراجة',e:'🚲',m:'a'}, {w:'ديك',e:'🐓',m:'y'}, {w:'دودة',e:'🐛',m:'w'}, {w:'دفتر',e:'📓',m:''}]},
-    {L:'ذ', words:[{w:'ذرة',e:'🌽',m:''}, {w:'ذئب',e:'🐺',m:''}, {w:'ذهب',e:'🪙',m:''}, {w:'ذبابة',e:'🪰',m:'a'}, {w:'ذيل',e:'🐒',m:''}, {w:'ذراع',e:'💪',m:''}]},
+    {L:'ذ', words:[{w:'ذرة',e:'🌽',m:''}, {w:'ذئب',e:'🐺',m:''}, {w:'ذهب',e:'🪙',m:''}, {w:'ذبابة',e:'🪰',m:'a'}, {w:'ذراع',e:'💪',m:''}]},
     {L:'ر', words:[{w:'ريشة',e:'🪶',m:'y'}, {w:'رجل',e:'🚶',m:''}, {w:'رياضة',e:'🏃',m:''}, {w:'رغيف',e:'🥖',m:'y'}, {w:'راديو',e:'📻',m:''}, {w:'روبوت',e:'🤖',m:''}]},
     {L:'ز', words:[{w:'زرافة',e:'🦒',m:'a'}, {w:'زهرة',e:'🌸',m:''}, {w:'زيتون',e:'🫒',m:'w'}, {w:'زبدة',e:'🧈',m:''}, {w:'زر',e:'🔘',m:''}]},
     {L:'س', words:[{w:'سمكة',e:'🐟',m:''}, {w:'سيارة',e:'🚗',m:'a'}, {w:'ساعة',e:'⏰',m:'a'}, {w:'سلحفاة',e:'🐢',m:'a'}, {w:'سلم',e:'🪜',m:''}, {w:'سوق',e:'🏪',m:''}, {w:'سكين',e:'🔪',m:'y'}, {w:'سرير',e:'🛏️',m:''}, {w:'سنجاب',e:'🐿️',m:''}]},
-    {L:'ش', words:[{w:'شمس',e:'☀️',m:''}, {w:'شجرة',e:'🌳',m:''}, {w:'شمعة',e:'🕯️',m:''}, {w:'شباك',e:'🪟',m:'a'}, {w:'شوكة',e:'🍴',m:''}, {w:'شاطئ',e:'🏖️',m:''}, {w:'شراع',e:'⛵',m:''}]},
+    {L:'ش', words:[{w:'شمس',e:'☀️',m:''}, {w:'شجرة',e:'🌳',m:''}, {w:'شمعة',e:'🕯️',m:''}, {w:'شباك',e:'🪟',m:'a'}, {w:'شوكة',e:'🍴',m:''}, {w:'شاطئ',e:'🏖️',m:''}]},
     {L:'ص', words:[{w:'صاروخ',e:'🚀',m:'a'}, {w:'صقر',e:'🦅',m:''}, {w:'صندوق',e:'📦',m:'w'}, {w:'صابون',e:'🧼',m:'a'}, {w:'صحن',e:'🥣',m:''}, {w:'صدفة',e:'🐚',m:''}]},
     {L:'ض', words:[{w:'ضفدع',e:'🐸',m:''}, {w:'ضرس',e:'🦷',m:''}, {w:'ضوء',e:'💡',m:''}, {w:'ضحك',e:'😄',m:''}, {w:'ضمادة',e:'🩹',m:'a'}]},
     {L:'ط', words:[{w:'طائرة',e:'✈️',m:''}, {w:'طماطم',e:'🍅',m:'a'}, {w:'طاووس',e:'🦚',m:'a'}, {w:'طبل',e:'🥁',m:''}, {w:'طبق',e:'🍽️',m:''}, {w:'طبيب',e:'🩺',m:''}]},
-    {L:'ظ', words:[{w:'ظرف',e:'✉️',m:''}, {w:'ظفر',e:'💅',m:''}, {w:'ظبي',e:'🦌',m:'y'}, {w:'ظهر',e:'🕛',m:''}]},
+    {L:'ظ', words:[{w:'ظرف',e:'✉️',m:''}, {w:'ظفر',e:'💅',m:''}, {w:'ظبي',e:'🦌',m:'y'}]},
     {L:'ع', words:[{w:'عين',e:'👁️',m:''}, {w:'عصفور',e:'🐦',m:'w'}, {w:'عنب',e:'🍇',m:''}, {w:'عسل',e:'🍯',m:''}, {w:'عربية',e:'🚙',m:''}, {w:'عظم',e:'🦴',m:''}, {w:'عقرب',e:'🦂',m:''}, {w:'عنكبوت',e:'🕷️',m:'w'}, {w:'عصير',e:'🧃',m:'y'}]},
-    {L:'غ', words:[{w:'غيمة',e:'☁️',m:''}, {w:'غابة',e:'🌲',m:'a'}, {w:'غراب',e:'🐦‍⬛',m:'a'}, {w:'غيتار',e:'🎸',m:''}, {w:'غواصة',e:'🚢',m:''}]},
+    {L:'غ', words:[{w:'غيمة',e:'☁️',m:''}, {w:'غابة',e:'🌲',m:'a'}, {w:'غراب',e:'🐦‍⬛',m:'a'}, {w:'غيتار',e:'🎸',m:''}, {w:'غوريلا',e:'🦍',m:''}]},
     {L:'ف', words:[{w:'فيل',e:'🐘',m:'y'}, {w:'فراولة',e:'🍓',m:''}, {w:'فراشة',e:'🦋',m:'a'}, {w:'فانوس',e:'🏮',m:'a'}, {w:'فلفل',e:'🌶️',m:''}, {w:'فستان',e:'👗',m:'a'}, {w:'فطر',e:'🍄',m:''}, {w:'فم',e:'👄',m:''}]},
     {L:'ق', words:[{w:'قلم',e:'✏️',m:''}, {w:'قطة',e:'🐱',m:''}, {w:'قوس',e:'🏹',m:''}, {w:'قمر',e:'🌕',m:''}, {w:'قبعة',e:'🧢',m:''}, {w:'قطار',e:'🚂',m:'a'}, {w:'قرد',e:'🐵',m:''}]},
     {L:'ك', words:[{w:'كتاب',e:'📖',m:'a'}, {w:'كرة',e:'⚽',m:''}, {w:'كلب',e:'🐶',m:''}, {w:'كوب',e:'🥤',m:'w'}, {w:'كرسي',e:'🪑',m:'y'}, {w:'كعكة',e:'🎂',m:''}, {w:'كتكوت',e:'🐤',m:''}]},
@@ -331,7 +344,7 @@
     {L:'م', words:[{w:'موز',e:'🍌',m:''}, {w:'مفتاح',e:'🔑',m:'a'}, {w:'مظلة',e:'☂️',m:''}, {w:'مدرسة',e:'🏫',m:''}, {w:'ملعقة',e:'🥄',m:''}, {w:'مثلجات',e:'🍦',m:''}, {w:'مرآة',e:'🪞',m:''}, {w:'مسمار',e:'🔩',m:''}]},
     {L:'ن', words:[{w:'نحلة',e:'🐝',m:''}, {w:'نجمة',e:'⭐',m:''}, {w:'نظارة',e:'👓',m:'a'}, {w:'نار',e:'🔥',m:'a'}, {w:'نمر',e:'🐯',m:''}, {w:'نخلة',e:'🌴',m:''}, {w:'نور',e:'🌟',m:'w'}]},
     {L:'ه', words:[{w:'هلال',e:'🌙',m:'a'}, {w:'هدية',e:'🎁',m:''}, {w:'هاتف',e:'📱',m:''}, {w:'هرم',e:'🔺',m:''}, {w:'هرة',e:'🐈',m:''}]},
-    {L:'و', words:[{w:'وردة',e:'🌹',m:''}, {w:'ورقة',e:'🍃',m:''}, {w:'وجه',e:'🙂',m:''}, {w:'ولد',e:'👦',m:''}, {w:'وسادة',e:'🛌',m:'a'}]},
+    {L:'و', words:[{w:'وردة',e:'🌹',m:''}, {w:'ورقة',e:'🍃',m:''}, {w:'وجه',e:'🙂',m:''}, {w:'ولد',e:'👦',m:''}]},
     {L:'ي', words:[{w:'يد',e:'✋',m:''}, {w:'يمامة',e:'🕊️',m:'a'}, {w:'ياسمين',e:'🌼',m:'y'}, {w:'يقطين',e:'🎃',m:'y'}, {w:'يوم',e:'📅',m:''}, {w:'يخت',e:'🛥️',m:''}]}
   ];
   var MADD_META = [
@@ -1049,14 +1062,12 @@
     var others = pool.filter(function(x){ return x.w !== item.w && x.e !== item.e; });
     var choices = shuffle(shuffle(others).slice(0, 2).concat([{ w:item.w, e:item.e }]));
     screenEl.innerHTML =
-      '<div class="game center">' +
-        '<div class="read-wrap">' +
-          (opts.head || '') +
-          '<div class="prompt">اختار الكلمة اللي في الصورة</div>' +
-          '<div class="read-card"><span class="emoji">' + item.e + '</span></div>' +
-          '<div class="pick-grid">' +
-            choices.map(function(o){ return '<button class="pick" data-w="' + o.w + '">' + o.w + '</button>'; }).join('') +
-          '</div>' +
+      '<div class="game pick-screen">' +
+        '<div class="pick-head">' + (opts.head || '') + '</div>' +
+        '<div class="hero"><div class="hero-card"><span class="emoji">' + item.e + '</span></div></div>' +
+        '<div class="prompt">اختار الكلمة اللي في الصورة</div>' +
+        '<div class="pick-grid">' +
+          choices.map(function(o){ return '<button class="pick" data-w="' + o.w + '">' + o.w + '</button>'; }).join('') +
         '</div>' +
       '</div>';
     var locked = false;
@@ -1509,4 +1520,4 @@
 })();
 </script>
 </body>
-</html>
+  </html>
