@@ -297,6 +297,16 @@
   .chip:active{transform:translateY(2px);box-shadow:0 1px 0 #efdcc7}
   .chip-e{font-size:26px;line-height:1.1}
   .chip-w{font-size:16px;font-weight:800;color:#3f2f22}
+  /* the teacher card on the journey */
+  .j-teacher{display:flex;align-items:center;gap:11px;background:#fff;border-radius:22px;padding:9px 12px 9px 9px;
+    box-shadow:0 4px 0 #efdcc7,0 8px 18px rgba(120,90,60,.08);margin:2px 0 10px}
+  .j-teacher .j-avatar{width:56px;height:56px}
+  .jt-name{font-size:16.5px;font-weight:800;line-height:1.25}
+  .jt-sub{font-size:12.5px;color:var(--ink2);font-weight:700;line-height:1.45;margin-top:1px}
+  .j-doors.two{margin-top:9px}
+  .j-doors.two .j-door{min-height:58px}
+  .j-door .jd-t{line-height:1.15}
+  .win-name{font-size:13px;font-weight:800;color:#a9700c;margin-top:7px}
   @media (max-width:360px){ .grid28{gap:9px} .ltile{border-radius:18px} }
 </style>
 </head>
@@ -715,6 +725,14 @@
       overlay({ title:'خلصت المد!', sub:'شاطر جداً، معاك ' + arNum(state.stars) + ' نجمة', stars:'⭐⭐⭐',
         buttons:[{act:'again',label:'العب تاني'},{act:'home',label:'الرحلة',ghost:1}],
         onAct:function(a){ if(a === 'again'){ state.stars = 0; startMaddMenu(); } else renderHome(); } });
+    } else if(state.mode === 'fill'){
+      overlay({ title:'خلصت أكمل الكلمة!', sub:'شاطر جداً — ' + arNum(RUN_LEN) + ' كلمات صح', stars:'⭐⭐⭐',
+        buttons:[{act:'again',label:'العب تاني'},{act:'home',label:'الرحلة',ghost:1}],
+        onAct:function(a){ if(a === 'again'){ startFill(); } else renderHome(); } });
+    } else if(state.mode === 'order'){
+      overlay({ title:'خلصت رتب الكلمة!', sub:'شاطر جداً — ' + arNum(RUN_LEN) + ' كلمات صح', stars:'⭐⭐⭐',
+        buttons:[{act:'again',label:'العب تاني'},{act:'home',label:'الرحلة',ghost:1}],
+        onAct:function(a){ if(a === 'again'){ startOrder(); } else renderHome(); } });
     } else {
       renderHome();
     }
@@ -789,10 +807,10 @@
       : '';
     screenEl.innerHTML =
       '<div class="journey">' +
-        '<div class="j-head">' +
+        '<div class="j-teacher">' +
           '<div class="j-avatar">' + TEACHER_SVG + '</div>' +
-          '<div class="j-txt"><b>رحلة الحروف</b>' +
-            '<small>' + (done ? 'زرعت ' + arNum(done) + ' من ' + arNum(BANK.length) + ' وردة' : 'يلا نبدأ من أول حرف') + '</small>' +
+          '<div class="j-txt"><div class="jt-name">' + TEACHER + '</div>' +
+            '<div class="jt-sub">رحلة الحروف · ' + (done ? 'زرعت ' + arNum(done) + ' من ' + arNum(BANK.length) + ' وردة' : 'يلا نبدأ من أول حرف') + '</div>' +
           '</div>' +
         '</div>' +
         resumeBtn +
@@ -809,6 +827,10 @@
             '<button class="j-door" data-act="start-read"><span class="jd-ico">🎤</span><span class="jd-t">اقرا</span></button>' +
             '<button class="j-door" data-act="start-madd"><span class="jd-ico"><span class="mini-tile">م</span></span><span class="jd-t">المد</span></button>' +
             '<button class="j-door" data-act="start-letters"><span class="jd-ico">🧩</span><span class="jd-t">وصّل</span></button>' +
+          '</div>' +
+          '<div class="j-doors two">' +
+            '<button class="j-door" data-act="start-fill"><span class="jd-ico">✏️</span><span class="jd-t">أكمل الكلمة</span></button>' +
+            '<button class="j-door" data-act="start-order"><span class="jd-ico">🔤</span><span class="jd-t">رتب الكلمة</span></button>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -874,9 +896,9 @@
       var len = item.w.length;
       var at = (state.lw % 3 === 0) ? 0 : 1 + (state.lw % Math.max(1, len - 1));
       if(at >= len) at = len - 1;
-      stepMissingLetter(item, advanceLetter, { head:head, blankAt:at });
+      stepMissingLetter(item, advanceLetter, { head:head, blankAt:at, prompt:'أكمل الكلمة' });
     }
-    else { stepBuildWord(item, advanceLetter, { head:head, after:'next' }); }
+    else { stepBuildWord(item, advanceLetter, { head:head, after:'next', prompt:'رتب الكلمة' }); }
   }
   function advanceLetter(){
     state.lw += 1;
@@ -901,6 +923,7 @@
         '<div class="read-wrap">' +
           '<div class="win-inline">' +
             '<div class="win-face">' + TEACHER_SVG + '</div>' +
+            '<div class="win-name">' + TEACHER + '</div>' +
             '<div class="win-title">خلصت حرف ' + b.L + '</div>' +
             '<div class="win-sub">' + (allDone ? 'خلصت كل الحروف! حديقتك بقت كاملة' : 'زرعت وردة جديدة في حديقتك <span class="big-plant">' + plantFor(i) + '</span>') + '</div>' +
             '<div class="win-stars">' + (allDone ? '⭐⭐⭐' : '⭐⭐') + '</div>' +
@@ -978,6 +1001,42 @@
     var words = pickWords(ALL, 8);
     queue = words.map(function(it){ return function(){ stepReadWord(it, ALL, next, {}); }; });
     shuffle(SENTENCES).slice(0, 2).forEach(function(s){ queue.push(function(){ stepReadSentence(s, next); }); });
+    next();
+  }
+
+  /* ---------------- door: أكمل الكلمة ---------------- */
+  var RUN_LEN = 6;
+  function runWords(minLen){
+    var pool = ALL.filter(function(x){ return x.w.length >= minLen; });
+    return pickWords(pool, RUN_LEN);
+  }
+  function startFill(){
+    state.mode = 'fill';
+    state.total = RUN_LEN; state.done = 0; state.stars = 0;
+    topbar.classList.remove('hidden'); homeBtn.classList.remove('hide');
+    setProgress(0);
+    queue = runWords(3).map(function(it){
+      return function(){
+        var at = Math.floor(Math.random() * it.w.length);
+        stepMissingLetter(it, function(){ state.done += 1; state.stars += 1; showProgress(); next(); },
+          { prompt:'أكمل الكلمة', blankAt:at });
+      };
+    });
+    next();
+  }
+
+  /* ---------------- door: رتب الكلمة ---------------- */
+  function startOrder(){
+    state.mode = 'order';
+    state.total = RUN_LEN; state.done = 0; state.stars = 0;
+    topbar.classList.remove('hidden'); homeBtn.classList.remove('hide');
+    setProgress(0);
+    queue = runWords(3).map(function(it){
+      return function(){
+        stepBuildWord(it, function(){ state.done += 1; state.stars += 1; showProgress(); next(); },
+          { prompt:'رتب الكلمة' });
+      };
+    });
     next();
   }
 
@@ -1249,7 +1308,7 @@
       '<div class="game center">' +
         '<div class="letter-wrap">' +
           (opts.head || '') +
-          '<div class="prompt">كمّل الحرف الناقص</div>' +
+          '<div class="prompt">' + (opts.prompt || 'أكمل الكلمة') + '</div>' +
           '<div class="word-card">' +
             '<div class="pic-big"><span class="emoji">' + item.e + '</span></div>' +
             '<div class="tiles' + lenCls(ls.length) + '">' + tilesHtml + '</div>' +
@@ -1286,12 +1345,13 @@
     opts = opts || {};
     var chars = item.w.split('');
     var tiles = shuffle(chars.map(function(ch, i){ return { ch:ch, i:i }; }));
+    if(tiles.length > 2 && tiles.map(function(t){ return t.ch; }).join('') === item.w){ tiles.push(tiles.shift()); }
     var built = 0, locked = false;
     screenEl.innerHTML =
       '<div class="game center">' +
         '<div class="read-wrap">' +
           (opts.head || '') +
-          '<div class="prompt">كوّن الكلمة</div>' +
+          '<div class="prompt">' + (opts.prompt || 'رتب الكلمة') + '</div>' +
           '<div class="read-card"><span class="emoji">' + item.e + '</span></div>' +
           '<div class="slots" id="slots">' + chars.map(function(){ return '<span class="slot"></span>'; }).join('') + '</div>' +
           '<div class="tiles-bank" id="bank">' +
@@ -1452,6 +1512,7 @@
     o.innerHTML =
       '<div class="win" role="dialog">' +
         '<div class="win-face">' + TEACHER_SVG + '</div>' +
+        '<div class="win-name">' + TEACHER + '</div>' +
         '<div class="win-title">' + opts.title + '</div>' +
         '<div class="win-sub">' + opts.sub + '</div>' +
         '<div class="win-stars">' + (opts.stars || '⭐⭐⭐') + '</div>' +
@@ -1492,6 +1553,8 @@
     if(act === 'start-read'){ startRead(); return; }
     if(act === 'start-madd'){ startMaddMenu(); return; }
     if(act === 'start-letters'){ startLetters(); return; }
+    if(act === 'start-fill'){ startFill(); return; }
+    if(act === 'start-order'){ startOrder(); return; }
     if(act === 'garden'){ renderGarden(); return; }
     if(act === 'words'){ renderBox(); return; }
     if(act === 'word'){ showWordCard(b.getAttribute('data-w')); return; }
@@ -1512,6 +1575,8 @@
     voiceOff: voiceOff,
     state: function(){ return { done:state.doneLetters, words:state.box, li:state.li, lw:state.lw, mode:state.mode }; },
     open: function(i){ openLetter(i); },
+    fill: function(){ startFill(); },
+    order: function(){ startOrder(); },
     word: function(){ return state.words[state.lw] ? state.words[state.lw].w : null; }
   };
 
