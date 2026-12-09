@@ -28,10 +28,10 @@
   #app::after{width:150px;height:150px;background:#d6f3ea;bottom:-60px;inset-inline-end:-50px}
 
   /* top bar */
-  .topbar{position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 8px}
+  .topbar{position:relative;z-index:2;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 6px}
   .topbar.hidden{display:none}
   .icon-btn{
-    width:52px;height:52px;border-radius:18px;background:#fff;box-shadow:0 3px 0 #f0ddc9,0 6px 14px rgba(120,90,60,.10);
+    width:46px;height:46px;border-radius:16px;background:#fff;box-shadow:0 3px 0 #f0ddc9,0 6px 14px rgba(120,90,60,.10);
     font-size:24px;line-height:1;display:grid;place-items:center;flex:0 0 auto;transition:transform .12s ease;
   }
   .icon-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #f0ddc9}
@@ -92,8 +92,8 @@
   .ltile:active{transform:translateY(3px);box-shadow:0 1px 0 #efdcc7}
   .ltile.done{background:#eafaf6;box-shadow:0 4px 0 #bfe8dc,0 8px 16px rgba(20,120,100,.10)}
   .ltile-done{position:absolute;top:6px;inset-inline-start:8px;font-size:15px;color:#17a58c;font-weight:800}
-  .resume-btn{width:100%;min-height:56px;border-radius:20px;background:#fff6e2;border:3px solid #ffd9a0;color:#a9700c;
-    font-size:16px;font-weight:800;box-shadow:0 4px 0 #f0dcbe;margin:0 0 10px;transition:transform .1s ease}
+  .resume-btn{flex:0 0 auto;width:100%;min-height:44px;border-radius:16px;background:#fff6e2;border:3px solid #ffd9a0;color:#a9700c;
+    font-size:14px;font-weight:800;box-shadow:0 3px 0 #f0dcbe;margin:0 0 6px;transition:transform .1s ease}
   .resume-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #f0dcbe}
   .letter-head{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:800;flex:0 0 auto;margin-bottom:2px}
   .letter-head .badge{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:20px;background:#fff;
@@ -246,15 +246,16 @@
   @keyframes rise{0%{opacity:1;transform:translate(0,0) scale(.6)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2)}}
 
   /* the journey */
-  .journey{display:flex;flex-direction:column;min-height:100%;padding:2px 14px 0}
+  .journey{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:0 12px 0}
   .j-head{display:flex;align-items:center;gap:11px;padding:2px 2px 8px}
   .j-avatar{width:58px;height:58px;border-radius:50%;padding:3px;background:#fff;box-shadow:0 0 0 3px #ffe3c8;flex:0 0 auto}
   .j-avatar svg{width:100%;height:100%;display:block;border-radius:50%}
   .j-txt{display:flex;flex-direction:column;gap:1px}
   .j-txt b{font-size:19px;font-weight:800}
   .j-txt small{font-size:13px;color:var(--ink2);font-weight:700}
-  .j-path{padding:4px 0 6px}
-  .trail{fill:none;stroke:#e8d3bb;stroke-width:7;stroke-linecap:round;stroke-dasharray:1 15}
+  .j-path{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:2px 0 4px}
+  .j-path svg{display:block;overflow:visible}
+  .trail{fill:none;stroke:#e8d3bb;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:0.1 10}
   .stop{cursor:pointer}
   .stop-disc{fill:#fff;stroke:#efdcc7;stroke-width:3;transition:fill .2s,stroke .2s}
   .stop-l{font-size:29px;font-weight:800;fill:#b7a696;font-family:inherit}
@@ -267,17 +268,18 @@
   .stop.now .stop-halo{fill:rgba(255,194,60,.20);animation:halo 1.6s ease-in-out infinite}
   @keyframes halo{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:1;transform:scale(1.05)}}
   .stop.peek .stop-halo{fill:rgba(23,165,140,.22)}
-  .j-foot{position:sticky;bottom:0;padding:8px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,247,236,0),#fff7ec 34%)}
-  .j-pin{width:100%;min-height:56px;border-radius:20px;background:#fff;border:3px solid #ffd9a0;color:#a9700c;
-    font-size:16px;font-weight:800;box-shadow:0 4px 0 #f0dcbe;margin-bottom:9px;transition:transform .1s ease}
-  .j-pin:active{transform:translateY(2px);box-shadow:0 2px 0 #f0dcbe}
-  .j-doors{display:flex;gap:9px}
-  .j-door{flex:1;min-height:64px;border-radius:20px;background:#fff;box-shadow:0 4px 0 #efdcc7;display:flex;
-    flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:15px;font-weight:800;color:#4a3a2c;transition:transform .1s ease}
-  .j-door:active{transform:translateY(2px);box-shadow:0 2px 0 #efdcc7}
-  .jd-ico{font-size:23px;line-height:1}
-  .mini-tile{width:26px;height:26px;border-radius:9px;background:linear-gradient(180deg,#ffcf5c,#f0a92b);color:#fff;
-    display:grid;place-items:center;font-size:17px;font-weight:800;padding-bottom:2px}
+  .j-foot{flex:0 0 auto;padding:4px 0 calc(8px + env(safe-area-inset-bottom))}
+  .j-pin{width:100%;min-height:46px;border-radius:16px;background:#fff;border:3px solid #ffd9a0;color:#a9700c;
+    font-size:15px;font-weight:800;box-shadow:0 3px 0 #f0dcbe;margin-bottom:6px;transition:transform .1s ease}
+  .j-pin:active{transform:translateY(2px);box-shadow:0 1px 0 #f0dcbe}
+  .j-doors{display:flex;gap:6px}
+  .j-door{flex:1;min-width:0;min-height:58px;border-radius:16px;background:#fff;box-shadow:0 3px 0 #efdcc7;display:flex;
+    flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 2px;font-weight:800;color:#4a3a2c;transition:transform .1s ease}
+  .j-door:active{transform:translateY(2px);box-shadow:0 1px 0 #efdcc7}
+  .jd-ico{font-size:19px;line-height:1}
+  .jd-t{font-size:11.5px;line-height:1.15;text-align:center}
+  .mini-tile{width:22px;height:22px;border-radius:8px;background:linear-gradient(180deg,#ffcf5c,#f0a92b);color:#fff;
+    display:grid;place-items:center;font-size:15px;font-weight:800;padding-bottom:2px}
 
   /* the garden */
   .garden,.wbox{display:flex;flex-direction:column;gap:10px;padding:4px 16px calc(14px + env(safe-area-inset-bottom))}
@@ -298,14 +300,11 @@
   .chip-e{font-size:26px;line-height:1.1}
   .chip-w{font-size:16px;font-weight:800;color:#3f2f22}
   /* the teacher card on the journey */
-  .j-teacher{display:flex;align-items:center;gap:11px;background:#fff;border-radius:22px;padding:9px 12px 9px 9px;
-    box-shadow:0 4px 0 #efdcc7,0 8px 18px rgba(120,90,60,.08);margin:2px 0 10px}
-  .j-teacher .j-avatar{width:56px;height:56px}
-  .jt-name{font-size:16.5px;font-weight:800;line-height:1.25}
-  .jt-sub{font-size:12.5px;color:var(--ink2);font-weight:700;line-height:1.45;margin-top:1px}
-  .j-doors.two{margin-top:9px}
-  .j-doors.two .j-door{min-height:58px}
-  .j-door .jd-t{line-height:1.15}
+  .j-teacher{flex:0 0 auto;display:flex;align-items:center;gap:9px;background:#fff;border-radius:18px;padding:7px 10px 7px 7px;
+    box-shadow:0 3px 0 #efdcc7,0 6px 14px rgba(120,90,60,.08);margin:0 0 8px}
+  .j-teacher .j-avatar{width:46px;height:46px}
+  .jt-name{font-size:15px;font-weight:800;line-height:1.25}
+  .jt-sub{font-size:11.5px;color:var(--ink2);font-weight:700;line-height:1.35;margin-top:1px}
   .win-name{font-size:13px;font-weight:800;color:#a9700c;margin-top:7px}
   @media (max-width:360px){ .grid28{gap:9px} .ltile{border-radius:18px} }
 </style>
@@ -766,21 +765,53 @@
     save();
   }
 
-  /* ---------------- the journey: 28 stops on one path ---------------- */
-  function journeyPoints(){
-    var pts = [];
-    for(var i=0;i<BANK.length;i++){
-      pts.push({ x: Math.round(170 + 96 * Math.sin(i * 0.82)), y: 46 + i * 82 });
+  /* ---------------- the journey: all 28 stops, laid out to fit one screen ----------------
+     The path snakes down the box: right to left, then left to right, so consecutive
+     stops always sit next to each other. The stop size comes from the box we actually
+     have, so nothing ever needs scrolling and no tap target drops below a finger. */
+  function stopLayout(W, H){
+    var n = BANK.length, best = null;
+    for(var c = 2; c <= 8; c++){
+      var r = Math.ceil(n / c);
+      var cw = W / c, ch = H / r;
+      var d = Math.min(cw, ch) - 12;
+      if(d > 58) d = 58;
+      if(d < 18) continue;
+      if(!best || d > best.d) best = { c:c, r:r, d:d, cw:cw, ch:ch };
     }
-    return pts;
+    return best;
   }
-  function trailD(pts){
-    var d = 'M' + pts[0].x + ',' + pts[0].y;
-    for(var i=1;i<pts.length;i++){
-      var a = pts[i-1], b = pts[i], my = (a.y + b.y) / 2;
-      d += ' C' + a.x + ',' + my + ' ' + b.x + ',' + my + ' ' + b.x + ',' + b.y;
+  function drawJourney(){
+    var host = document.getElementById('jPath');
+    if(!host) return;
+    var W = Math.floor(host.clientWidth), H = Math.floor(host.clientHeight);
+    if(W < 60 || H < 60) return;
+    var lay = stopLayout(W, H) || { c:4, r:7, d:16, cw:W/4, ch:H/7 };
+    var n = BANK.length, nx = nextUndone(-1), pts = [];
+    for(var i=0;i<n;i++){
+      var row = Math.floor(i / lay.c);
+      var col = (row % 2 === 0) ? (lay.c - 1 - (i % lay.c)) : (i % lay.c);
+      pts.push({ x: Math.round((col + 0.5) * lay.cw), y: Math.round((row + 0.5) * lay.ch) });
     }
-    return d;
+    var d = 'M' + pts[0].x + ',' + pts[0].y;
+    for(var j=1;j<n;j++){ d += ' L' + pts[j].x + ',' + pts[j].y; }
+    var rad = lay.d / 2, fs = Math.round(lay.d * 0.52), halo = Math.round(Math.min(lay.cw, lay.ch) / 2 - 1);
+    var stops = BANK.map(function(b, k){
+      var isDone = !!state.doneLetters[k], isNext = (k === nx);
+      var sw = isNext ? Math.max(3, Math.round(rad * 0.16)) : Math.max(2, Math.round(rad * 0.09));
+      var out = '<g class="stop' + (isDone ? ' done' : '') + (isNext ? ' now' : '') + '" data-idx="' + k + '" transform="translate(' + pts[k].x + ',' + pts[k].y + ')">' +
+        '<circle class="stop-halo" r="' + halo + '"></circle>' +
+        '<circle class="stop-disc" r="' + Math.round(rad) + '" style="stroke-width:' + sw + '"></circle>' +
+        '<text class="stop-l" text-anchor="middle" dy="' + Math.round(isDone ? rad * 0.05 : rad * 0.35) + '" style="font-size:' + fs + 'px">' + b.L + '</text>';
+      if(isDone){
+        out += '<text class="stop-plant" text-anchor="middle" dy="' + Math.round(rad * 0.85) + '" style="font-size:' + Math.round(lay.d * 0.32) + 'px">' + plantFor(k) + '</text>';
+      }
+      return out + '</g>';
+    }).join('');
+    host.innerHTML =
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" preserveAspectRatio="xMidYMid meet">' +
+        '<path class="trail" d="' + d + '"/>' + stops +
+      '</svg>';
   }
   function renderHome(){
     closeOverlay();
@@ -790,17 +821,6 @@
     setProgress(done / BANK.length);
     topbar.classList.remove('hidden');
     homeBtn.classList.add('hide');
-    var pts = journeyPoints();
-    var H = pts[pts.length-1].y + 62;
-    var stops = BANK.map(function(b, i){
-      var isDone = !!state.doneLetters[i], isNext = (i === nx);
-      return '<g class="stop' + (isDone ? ' done' : '') + (isNext ? ' now' : '') + '" data-idx="' + i + '" transform="translate(' + pts[i].x + ',' + pts[i].y + ')">' +
-               '<circle class="stop-halo" r="36"></circle>' +
-               '<circle class="stop-disc" r="27"></circle>' +
-               '<text class="stop-l" text-anchor="middle" dy="10">' + b.L + '</text>' +
-               (isDone ? '<text class="stop-plant" text-anchor="middle" dy="52">' + plantFor(i) + '</text>' : '') +
-             '</g>';
-    }).join('');
     var resumeBtn = (state.resume && !state.doneLetters[state.resume.li])
       ? '<button class="resume-btn" data-act="resume">كمّل حرف ' + BANK[state.resume.li].L +
         ' — كلمة ' + arNum(state.resume.lw + 1) + ' من ' + arNum(state.resume.words.length) + '</button>'
@@ -814,41 +834,29 @@
           '</div>' +
         '</div>' +
         resumeBtn +
-        '<div class="j-path">' +
-          '<svg viewBox="0 0 340 ' + H + '" width="100%" preserveAspectRatio="xMidYMin meet">' +
-            '<path class="trail" d="' + trailD(pts) + '"/>' + stops +
-          '</svg>' +
-        '</div>' +
+        '<div class="j-path" id="jPath"></div>' +
         '<div class="j-foot">' +
           '<button class="j-pin" data-act="' + (nx >= 0 ? 'jump' : 'garden') + '">' +
-            (nx >= 0 ? 'التالي: حرف ' + BANK[nx].L + ' ⬇' : 'خلصت الرحلة 🎉') +
+            (nx >= 0 ? 'التالي: حرف ' + BANK[nx].L : 'خلصت الرحلة 🎉') +
           '</button>' +
           '<div class="j-doors">' +
             '<button class="j-door" data-act="start-read"><span class="jd-ico">🎤</span><span class="jd-t">اقرا</span></button>' +
             '<button class="j-door" data-act="start-madd"><span class="jd-ico"><span class="mini-tile">م</span></span><span class="jd-t">المد</span></button>' +
             '<button class="j-door" data-act="start-letters"><span class="jd-ico">🧩</span><span class="jd-t">وصّل</span></button>' +
-          '</div>' +
-          '<div class="j-doors two">' +
             '<button class="j-door" data-act="start-fill"><span class="jd-ico">✏️</span><span class="jd-t">أكمل الكلمة</span></button>' +
             '<button class="j-door" data-act="start-order"><span class="jd-ico">🔤</span><span class="jd-t">رتب الكلمة</span></button>' +
           '</div>' +
         '</div>' +
       '</div>';
-    setTimeout(scrollToNext, 40);
+    drawJourney();
+    setTimeout(drawJourney, 0);
+    setTimeout(drawJourney, 120);
   }
 
-  function scrollToNext(){
+  function peekNext(){
     var nx = nextUndone(-1);
-    var svg = screenEl.querySelector('.j-path svg');
-    if(!svg || nx < 0) return;
-    var pts = journeyPoints();
-    var box = svg.getBoundingClientRect();
-    var host = screenEl.getBoundingClientRect();
-    var scale = box.width / 340;
-    var y = (box.top - host.top) + screenEl.scrollTop + pts[nx].y * scale;
-    var target = Math.max(0, y - screenEl.clientHeight * 0.34);
-    try{ screenEl.scrollTo({ top:target, behavior:'smooth' }); }catch(e){ screenEl.scrollTop = target; }
-    var g = svg.querySelector('g[data-idx="' + nx + '"]');
+    if(nx < 0) return;
+    var g = screenEl.querySelector('.j-path g[data-idx="' + nx + '"]');
     if(g){
       g.classList.add('peek');
       setTimeout(function(){ g.classList.remove('peek'); }, 1400);
@@ -1559,7 +1567,7 @@
     if(act === 'words'){ renderBox(); return; }
     if(act === 'word'){ showWordCard(b.getAttribute('data-w')); return; }
     if(act === 'home-journey'){ renderHome(); return; }
-    if(act === 'jump'){ scrollToNext(); return; }
+    if(act === 'jump'){ var n2 = nextUndone(-1); if(n2 >= 0) openLetter(n2); else renderGarden(); return; }
     if(act === 'madd-go'){ state.done += 1; showProgress(); next(); return; }
   });
 
@@ -1580,9 +1588,16 @@
     word: function(){ return state.words[state.lw] ? state.words[state.lw].w : null; }
   };
 
+  var resizeTimer = null;
+  window.addEventListener('resize', function(){
+    if(state.mode !== 'path') return;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(drawJourney, 120);
+  });
+
   loadSave();
   renderHome();
 })();
 </script>
 </body>
-  </html>
+</html>
